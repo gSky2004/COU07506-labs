@@ -1,0 +1,42 @@
+name: Save verified practice outputs
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/save-outputs.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  snapshot:
+    if: github.repository == 'gSky2004/COU07506-labs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dsp-notebooks
+          run-id: 50510666242
+          github-token: ${{ github.token }}
+          path: rendered
+      - name: Store only the thirteen executed notebooks on a new results branch
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          for i in range(1,14):
+              file = pathlib.Path(f'COU07506_Week{i:02d}.ipynb')
+              original = json.loads(file.read_text())
+              executed = json.loads((pathlib.Path('rendered') / file).read_text())
+              for c,d in zip(original["cells"],executed["cells"],strict=True):
+                  assert c['source']==d['source']
+                  if c['cell_type']=='code':
+                      assert d['execution_count'] and all(o['output_type']!='error' for o in d['outputs'])
+                      c['execution_count']=d['execution_count']
+                      c['outputs']=d['outputs']
+              file.write_text(json.dumps(original,indent=1,ensure_ascii=False)+'\n')
+          PY
+          git switch -c executed
+          git rm -- .github/workflows/save-outputs.yml
+          git add -- COU07506_Week??.ipynb
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Save verified plots, numerical results and practice audio for Weeks 1–13"
+          git push origin HEAD:refs/heads/executed
