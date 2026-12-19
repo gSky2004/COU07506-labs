@@ -1,0 +1,65 @@
+name: Check DSP notebooks
+on:
+  push:
+    paths:
+      - '*.ipynb'
+      - '*.py'
+      - '*.c'
+      - '.github/workflows/notebooks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install notebook dependencies
+        run: |
+          python -m pip install -q numpy scipy matplotlib ipykernel nbclient nbformat
+          if test -f COU07506_Week12.ipynb; then
+            python -m pip install -q scikit-learn librosa
+            python -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          fi
+      - name: Restart kernel for each notebook and run all cells
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '2'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys, traceback
+          import nbformat
+          from nbclient import NotebookClient
+          failed = []
+          for path in sorted(Path('.').glob('COU07506_Week*.ipynb')):
+              print(path, flush=True)
+              try:
+                  nb = nbformat.read(path, as_version=4)
+                  nbformat.validate(nb)
+                  NotebookClient(nb, timeout=1200, kernel_name='python3').execute()
+                  for cell in nb.cells:
+                      for output in cell.get('outputs', []):
+                          if output.output_type == 'stream':
+                              print(output.text[:3000])
+                  nbformat.write(nb, path)
+              except Exception:
+                  traceback.print_exc()
+                  failed.append(str(path))
+          if failed:
+              sys.exit('Failed: ' + ', '.join(failed))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dsp-notebooks
+          path: |
+            COU07506_Week*.ipynb
+            *.png
+            *.csv
+            *.pt
+          retention-days: 7
