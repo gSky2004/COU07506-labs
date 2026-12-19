@@ -1,0 +1,16 @@
+Week,Activity,Instructor initials,Submitted date,Mark,Maximum
+1,Lab 0 - setup,,,,Required
+2,Sampling and quantization,,,,10
+3,Convolution and correlation,,,,10
+4,Poles and zeros,,,,10
+5,FFT,,,,10
+6,Spectral analysis,,,,10
+7,FIR design,,,,10
+8,IIR design and ECG cleaning,,,,10
+9,Structures and word length,,,,10
+10,Multirate processing,,,,10
+11,Adaptive cancellation,,,,10
+12,Features and classification,,,,10
+13,1-D CNN,,,,10
+14,Real-time DSP and Edge AI,,,,10
+15,Mini-project defence,,,,5

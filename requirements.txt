@@ -1,0 +1,11 @@
+numpy
+scipy
+matplotlib
+ipython
+ipykernel
+nbclient
+nbformat
+jupyterlab
+scikit-learn
+librosa
+torch
