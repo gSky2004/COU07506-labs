@@ -1,6 +1,6 @@
 # Before submitting on DIT-eLMS
 
-The manual calls its final software lab **Lab 7B, Week 13**. The numbered notebooks follow that order. Read [understand.md](understand.md) alongside each notebook.
+The manual calls its final software lab **Lab 7B, Week 13**. The numbered notebooks follow that order.
 
 ## Your own inputs
 

@@ -24,7 +24,7 @@ These links open the public practice copies. To keep edits, save a copy in your 
 
 ## Run a notebook
 
-Start with [the submission checklist](START-HERE.md) and [the study guide](understand.md). The set ends at Week 13, Lab 7B. The [verified run](https://github.com/gSky2004/COU07506-labs/actions/runs/50510666242) used test audio and independent practice data. Check the companion handout and repeat recording-dependent work with the actual files. The [proposal](mini-project-proposal.md) is a discussion draft.
+Start with [the submission checklist](START-HERE.md). The set ends at Week 13, Lab 7B. The [verified run](https://github.com/gSky2004/COU07506-labs/actions/runs/50510666242) used test audio and independent practice data. Check the companion handout and repeat recording-dependent work with the actual files. The [proposal](mini-project-proposal.md) is a discussion draft.
 
 | Weeks | Topics |
 |---|---|
