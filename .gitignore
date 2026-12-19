@@ -1,0 +1,10 @@
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+*.wav
+*.mp3
+*.m4a
+*.pt
+*.exe
+*.o
+COU07506_Week*_[0-9]*.ipynb
