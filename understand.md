@@ -156,4 +156,6 @@ Count weights and biases as output channels × (input channels × kernel width +
 
 During each training batch, `zero_grad` clears old gradients. The forward pass produces scores. Cross-entropy measures the prediction error. `backward` computes gradients and `step` updates the weights. Predicting on held-out data uses no weight updates. Compare the two small runs to isolate augmentation. A difference between the full and small datasets also reflects sample count.
 
-**Before presenting.** Pick one kernel. Find its strongest frequency and check its gain at the shaft harmonics and near 1 kHz. Explain what evidence supports your interpretation. A simulation cannot establish that the model works on a real pump.
+**Read the reference results.** The full network got 191 of 200 test examples right (95.5%). The forest got 194 (97%). Both recognized all simulated bearing examples without false positives. At the smaller training size the test score moved from 88.5% to 89.5% with augmentation. This modest improvement applies to one split. Try other training seeds before drawing a strong conclusion.
+
+**Before presenting.** Trace k0 in the kernel plot. It peaks at 992 Hz, close to the simulated bearing resonance, while k5 peaks at DC. Compare the gains at 32, 64 and 96 Hz. A simulation cannot establish that the model works on a real pump.
